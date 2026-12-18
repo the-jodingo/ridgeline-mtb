@@ -13,7 +13,7 @@ A responsive mountain bike landing page, packaged as a Java WAR. Jenkins builds 
 
 ## The project
 
-Joash Cycles is a one-page website for a mountain bike brand. The page has a hero section, a bike line-up, a brand story, a gallery and trail notes. Maven packages it as `joash-cycles.war`, which is 8.86 KiB.
+Joash Cycles is a one-page website for a mountain bike brand. The page has a hero section, a bike line-up, a brand story, a gallery and trail notes. Maven packages it as `joash-cycles.war`, which is 10.91 KiB.
 
 The application also has one Java servlet, `HealthServlet`. It answers at `/health` with the text `RIDGELINE is running`. A deployment check or a load balancer can use this endpoint.
 
