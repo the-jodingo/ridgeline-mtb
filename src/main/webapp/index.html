@@ -6,14 +6,16 @@
   <meta name="theme-color" content="#10120f">
   <meta name="description" content="JOASH CYCLES mountain bikes. Built for the untamed.">
   <title>JOASH CYCLES — Find Your Wild</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="noise"></div>
+  <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Joash Cycles home"><span class="brand-mark">J</span> JOASH <span>CYCLES</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">☰</button>
@@ -25,11 +27,11 @@
 
   <main id="main">
     <section class="hero" id="home">
-      <div class="hero-image"></div>
+      <div class="hero-media"><img class="hero-image" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=2400&q=80 2400w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=3840&q=80 3840w" sizes="100vw" alt="" fetchpriority="high"></div>
       <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow"><span></span> ENGINEERED FOR THE UNEXPECTED</p>
-        <h1>FIND<br>YOUR <em>WILD.</em></h1>
+        <h1><span class="line"><span>FIND</span></span> <span class="line"><span>YOUR <em>WILD.</em></span></span></h1>
         <p class="hero-copy">The trail doesn't care who you are.<br>Only how far you're willing to go.</p>
         <div class="hero-actions">
           <a class="button button-orange" href="#bikes">DISCOVER THE BIKES <span aria-hidden="true">↗</span></a>
@@ -42,75 +44,76 @@
     </section>
 
     <section class="ticker" aria-label="Brand promise">
-      <div>BUILT TO ROAM <b aria-hidden="true">✳</b> MADE TO SEND <b aria-hidden="true">✳</b> NEVER THE EASY WAY <span aria-hidden="true"><b>✳</b> BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b></span></div>
+      <div class="ticker-track"><span>BUILT TO ROAM <b aria-hidden="true">✳</b> MADE TO SEND <b aria-hidden="true">✳</b> NEVER THE EASY WAY <b aria-hidden="true">✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span><span aria-hidden="true">BUILT TO ROAM <b>✳</b> MADE TO SEND <b>✳</b> NEVER THE EASY WAY <b>✳</b></span></div>
+      <button class="ticker-pause" type="button">PAUSE</button>
     </section>
 
     <section class="section bikes-section" id="bikes">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal>
         <div><p class="eyebrow"><span></span> PURPOSE BUILT / NO SHORTCUTS</p><h2>MEET YOUR<br><em>NEW LINE.</em></h2></div>
         <p class="section-intro">Different terrain. Different lines. One obsession: making every ride feel like the one you'll remember.</p>
       </div>
       <div class="bike-grid">
-        <article class="bike-card bike-one">
-          <div class="bike-photo"></div><span class="card-number">01 / ENDURO</span>
+        <article class="bike-card" data-reveal>
+          <img class="bike-photo" src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 800px) 100vw, 27vw" alt="Summit X1 enduro bike" loading="lazy"><span class="card-number">01 / ENDURO</span>
           <div class="bike-info"><div><h3>SUMMIT X1</h3><p>Long travel. No limits.</p></div><a href="#contact" aria-label="Explore Summit X1">↗</a></div>
         </article>
-        <article class="bike-card bike-two">
-          <div class="bike-photo"></div><span class="card-number">02 / TRAIL</span>
+        <article class="bike-card" data-reveal>
+          <img class="bike-photo" src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 800px) 100vw, 27vw" alt="Altitude 29 trail bike" loading="lazy"><span class="card-number">02 / TRAIL</span>
           <div class="bike-info"><div><h3>ALTITUDE 29</h3><p>One bike. Every line.</p></div><a href="#contact" aria-label="Explore Altitude 29">↗</a></div>
         </article>
-        <article class="bike-card bike-three">
-          <div class="bike-photo"></div><span class="card-number">03 / DOWNHILL</span>
+        <article class="bike-card" data-reveal>
+          <img class="bike-photo" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 800px) 100vw, 27vw" alt="Descent Pro downhill mountain bike" loading="lazy"><span class="card-number">03 / DOWNHILL</span>
           <div class="bike-info"><div><h3>DESCENT PRO</h3><p>Gravity is your friend.</p></div><a href="#contact" aria-label="Explore Descent Pro">↗</a></div>
         </article>
       </div>
       <p class="disclaimer">Concept models for this demo landing page. Product specifications and availability are illustrative.</p>
     </section>
 
-
     <section class="gallery-section section" id="gallery">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal>
         <div><p class="eyebrow"><span></span> THE RIDE NEVER LOOKS THE SAME</p><h2>CHASE THE<br><em>HORIZON.</em></h2></div>
         <p class="section-intro">From quiet forest singletrack to exposed alpine ridgelines, the best views are earned one pedal at a time.</p>
       </div>
       <div class="photo-gallery">
-        <figure class="gallery-photo gallery-large">
-          <img src="https://images.unsplash.com/photo-1544191696-15693072a2e3?auto=format&fit=crop&w=1400&q=85" alt="Mountain bike on a rugged forest trail" loading="lazy">
+        <figure class="gallery-photo gallery-large" data-reveal>
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 480px) 100vw, (max-width: 800px) 50vw, 36vw" alt="Pine forest below snow-capped mountains" loading="lazy">
           <figcaption><span>01 / INTO THE TREES</span><b>FIND THE FLOW.</b></figcaption>
         </figure>
-        <figure class="gallery-photo">
-          <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1000&q=85" alt="Mountain biking adventure in the mountains" loading="lazy">
+        <figure class="gallery-photo" data-reveal>
+          <img src="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 480px) 100vw, (max-width: 800px) 50vw, 27vw" alt="Cyclist riding a road through open hills" loading="lazy">
           <figcaption><span>02 / OPEN COUNTRY</span><b>GO FURTHER.</b></figcaption>
         </figure>
-        <figure class="gallery-photo">
-          <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=85" alt="Mountain bike ready for the next ride" loading="lazy">
+        <figure class="gallery-photo" data-reveal>
+          <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 480px) 100vw, (max-width: 800px) 50vw, 27vw" alt="Loaded mountain bike on a ridge at sunset" loading="lazy">
           <figcaption><span>03 / BUILT TO ROAM</span><b>OWN YOUR LINE.</b></figcaption>
         </figure>
-        <figure class="gallery-photo gallery-wide">
-          <img src="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1400&q=85" alt="Cyclist riding through a dramatic mountain landscape" loading="lazy">
+        <figure class="gallery-photo gallery-wide" data-reveal>
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80 1000w, https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=2400&q=80 2400w" sizes="(max-width: 480px) 100vw, (max-width: 800px) 100vw, 54vw" alt="Group of cyclists riding together" loading="lazy">
           <figcaption><span>04 / ABOVE THE ORDINARY</span><b>MEET US OUT THERE.</b></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="manifesto" id="story">
-      <div class="manifesto-image"></div><div class="manifesto-overlay"></div>
-      <div class="manifesto-content"><p class="eyebrow"><span></span> THE JOASH CYCLES MINDSET</p>
+      <div class="manifesto-media"><img class="manifesto-image parallax" src="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=2400&q=80 2400w, https://images.unsplash.com/photo-1471506480208-91b3a4cc78be?auto=format&fit=crop&w=3840&q=80 3840w" sizes="100vw" alt="" loading="lazy"></div><div class="manifesto-overlay"></div>
+      <div class="manifesto-content" data-reveal><p class="eyebrow"><span></span> THE JOASH CYCLES MINDSET</p>
         <h2>LESS SCROLLING.<br><em>MORE SENDING.</em></h2>
         <p>There are no shortcuts to the top. No algorithm for the perfect line. Just dirt, determination, and the kind of freedom you can only find out there.</p>
         <a class="button button-outline" href="#trails">GET OUT THERE <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="manifesto-stamp">RIDE<br>YOUR<br>OWN<br>LINE.</div>
+      <div class="manifesto-stamp" data-reveal>RIDE<br>YOUR<br>OWN<br>LINE.</div>
     </section>
 
     <section class="stats section" id="trails">
-      <div class="stat"><strong>01</strong><span>MORE REASONS<br>TO TAKE THE LONG WAY</span></div>
-      <div class="stat"><strong>100%</strong><span>GOOD DAYS<br>START OUTSIDE</span></div>
-      <div class="stat"><strong>∞</strong><span>LINES TO FIND<br>AND STORIES TO TELL</span></div>
+      <div class="stat" data-reveal><strong>01</strong><span>MORE REASONS<br>TO TAKE THE LONG WAY</span></div>
+      <div class="stat" data-reveal><strong>100%</strong><span>GOOD DAYS<br>START OUTSIDE</span></div>
+      <div class="stat" data-reveal><strong>∞</strong><span>LINES TO FIND<br>AND STORIES TO TELL</span></div>
     </section>
 
     <section class="closing" id="contact">
-      <div class="closing-bg"></div><div class="closing-content">
+      <div class="closing-media"><img class="closing-image parallax" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80 1600w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=80 2400w, https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=3840&q=80 3840w" sizes="100vw" alt="" loading="lazy"></div>
+      <div class="closing-content" data-reveal>
         <p class="eyebrow"><span></span> YOUR NEXT CHAPTER STARTS HERE</p>
         <h2>THE MOUNTAIN<br>IS <em>CALLING.</em></h2>
         <a class="button button-orange" href="tel:+14056690256">CALL +1 405-669-0256 <span aria-hidden="true">↗</span></a><p class="contact-phone"><a href="tel:+14056690256">+1 405-669-0256</a></p>
