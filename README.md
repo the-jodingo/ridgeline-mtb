@@ -13,6 +13,7 @@ A responsive mountain bike landing page, packaged as a Java WAR. Jenkins builds 
 - [Verify the deployment](#verify-the-deployment)
 - [Troubleshooting](#troubleshooting)
 - [Notes](#notes)
+- [Finished WAR file](#finished-war-file)
 
 ## Architecture
 
@@ -201,3 +202,23 @@ Change these in the `environment` block of the `Jenkinsfile`:
 - The homepage photos load from Unsplash. Replace them with licensed brand photography before production.
 - Bike models and specifications are demo content. Confirm all details before launch.
 - The contact links open the visitor's phone app and call **+1 405-669-0256**.
+
+## Finished WAR file
+
+The pipeline builds one deployable file: **`joash-cycles.war`** (8.86 KiB).
+
+### 1. Built and archived in Jenkins
+
+The WAR is listed under **Last Successful Artifacts**.
+
+![Jenkins job page with joash-cycles.war, 8.86 KiB, under Last Successful Artifacts](screenshots/06-jenkins-pipeline-stage-view-with-deployment.png)
+
+### 2. Deployed to Tomcat
+
+Tomcat Manager shows `/joash-cycles` with **Running: true**.
+
+![Tomcat Manager application list with /joash-cycles running](screenshots/07-tomcat-manager-app-deployed.png)
+
+### 3. Live site
+
+![Joash Cycles homepage served from the WAR](screenshots/08-joash-cycles-homepage-hero.png)
