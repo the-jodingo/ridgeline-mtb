@@ -36,7 +36,7 @@ The work uses four EC2 instances in `us-east-1`. Each tool has its own server.
 | Server | Type | Software | Port |
 |---|---|---|---|
 | Jenkins | t3.micro | Jenkins 2.580.3, Java 21, Git, Maven | 8080 |
-| Tomcat | t3.micro | Apache Tomcat 9.0.125, Java 21 | 8080 |
+| Tomcat | t3.micro | Apache Tomcat 10.1.63, Java 21 | 8080 |
 | Nexus | t2.medium | Sonatype Nexus 3 in Docker | 8081 |
 | SonarQube | t2.medium | SonarQube Community in Docker | 9000 |
 
@@ -70,7 +70,7 @@ Each step in this project has a failure that is usual in real work:
 4. **The Jenkins IP address can change.** An instance that starts again can get a new private address. The deployment then fails with `403`. This is why production systems use a fixed address or a DNS name.
 5. **Docker refuses a user who is not in the `docker` group.** On the Nexus server, `docker ps` gave `permission denied`. The quick correction was `sudo su -`. The correct correction is to add the user to the `docker` group.
 6. **An application finds its first password inside the container.** Nexus writes `admin.password` into `/opt/sonatype/sonatype-work/nexus3/`. You must enter the container to read it.
-7. **The Servlet version controls the Tomcat version.** This application uses `jakarta.servlet` 6.0, which needs Tomcat 10.1 or later. The deployment in these screenshots uses Tomcat 9.0.125. The static page operates correctly, but the `/health` servlet cannot start on Tomcat 9. See [Known gaps](#known-gaps).
+7. **The Servlet version controls the Tomcat version.** This application uses `jakarta.servlet` 6.0, which needs Tomcat 10.1 or later. The first deployment, shown in the screenshots, used Tomcat 9.0.125: the static page operated, but `/health` gave `404` because Tomcat 9 cannot load a `jakarta` servlet. The project now uses Tomcat 10.1.
 8. **Secrets stay out of the repository.** The Jenkins initial password, the Tomcat Manager password and the Nexus password are in the Jenkins credentials store, not in git.
 
 ## The result
@@ -252,13 +252,13 @@ yum install java-21-amazon-corretto -y
 Download Tomcat, extract it and give the folder a short name:
 
 ```bash
-wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz
-tar -xvf apache-tomcat-9.0.125.tar.gz
-mv apache-tomcat-9.0.125 tomcat
-rm -rf apache-tomcat-9.0.125.tar.gz
+wget https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.tar.gz
+tar -xvf apache-tomcat-10.1.63.tar.gz
+mv apache-tomcat-10.1.63 tomcat
+rm -rf apache-tomcat-10.1.63.tar.gz
 ```
 
-> If `dlcdn.apache.org` does not have this version, use `https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.125/bin/`. The mirror keeps only the current releases.
+> Use Tomcat 10.1 or later: the `/health` servlet uses `jakarta.servlet`, which Tomcat 9 cannot load. `archive.apache.org` keeps every release, so this link does not break when a newer version comes out.
 
 ![Terminal: the Tomcat archive is extracted and the folder is renamed](screenshots/19-tomcat-commands-history.png)
 
@@ -466,7 +466,7 @@ Change these values in the `Jenkinsfile`:
 
 ## Known gaps
 
-- **The Servlet version and the Tomcat version do not agree.** `HealthServlet` uses `jakarta.servlet` 6.0, which needs Tomcat 10.1 or later. The deployment in these screenshots uses Tomcat 9.0.125, and the `Jenkinsfile` uses the `tomcat9` adapter. The static page operates, but the `/health` servlet cannot start. To correct this, use Tomcat 10.1 or later and the `tomcat10` adapter. As an alternative, change the dependency to `javax.servlet-api` 4.0.1 and the import names in `HealthServlet`.
+- **The screenshots show Tomcat 9.0.125.** They come from the first deployment. Step 6 now installs Tomcat 10.1.63.
 - **The Tomcat address is written in the `Jenkinsfile`.** Put it in an `environment` block or a job parameter, so that a new server does not need a code change.
 - **Nexus and SonarQube are installed, but the pipeline does not use them.** The `Jenkinsfile` has no stage that uploads to Nexus or starts a SonarQube analysis.
 - **The stage names in the screenshots are not the current names.** The screenshots show `Git Checkout` and `Deployment`. The `Jenkinsfile` now uses `Git Clone` and `Deploy to Tomcat`.

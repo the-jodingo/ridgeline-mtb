@@ -37,6 +37,7 @@ pipeline {
         stage('Deploy to Tomcat') {
             steps {
                 deploy adapters: [
+                    // Targets Tomcat 10.1: the plugin has no tomcat10 adapter, and tomcat9 uses the Manager text API, which 10.1 keeps.
                     tomcat9(
                         alternativeDeploymentContext: '',
                         credentialsId: 'tomcat-creds',
