@@ -378,11 +378,11 @@ Select **New Item**, give the name `ridgeline-mtb`, then select **Pipeline**. Se
 | Branch Specifier | `*/master` |
 | Script Path | `Jenkinsfile` |
 
-Before the first build, open the `Jenkinsfile` and change the `url` in the deployment stage to your own Tomcat address.
+The Tomcat address is a job parameter, `TOMCAT_URL`. Jenkins adds the parameter to the job during the first build.
 
 ## Step 12 — Run the first build
 
-Select **Build Now**. The build makes the WAR and keeps it.
+Select **Build Now**. The build makes the WAR and keeps it. `TOMCAT_URL` is empty, so Jenkins skips the deployment stage.
 
 ![Jenkins first build with a successful result](screenshots/04-jenkins-first-build-success.png)
 
@@ -392,7 +392,7 @@ The Stage View shows each stage and its duration.
 
 ## Step 13 — Deploy to Tomcat
 
-Run the build again with the deployment stage. Every stage must be green.
+Select **Build with Parameters**, set `TOMCAT_URL` to `http://<tomcat-ip>:8080/`, and select **Build**. Every stage must be green.
 
 ![Jenkins Stage View with the Deployment stage](screenshots/06-jenkins-pipeline-stage-view-with-deployment.png)
 
@@ -441,11 +441,11 @@ The `/health` endpoint operates only on Tomcat 10.1 or later. See [Known gaps](#
 
 ## Pipeline settings
 
-Change these values in the `Jenkinsfile`:
+Set `TOMCAT_URL` when you start the build. The other values are in the `Jenkinsfile`:
 
 | Value | Purpose |
 |---|---|
-| `url` in the deploy adapter | The Tomcat address as seen from Jenkins |
+| `TOMCAT_URL` parameter | The Tomcat address as seen from Jenkins. Empty: no deployment |
 | `credentialsId` | The Jenkins credential with the Tomcat login |
 | `war` | The file to deploy |
 | `jdk` and `maven` in `tools` | The tool names from step 5 |
@@ -467,7 +467,6 @@ Change these values in the `Jenkinsfile`:
 ## Known gaps
 
 - **The screenshots show Tomcat 9.0.125.** They come from the first deployment. Step 6 now installs Tomcat 10.1.63.
-- **The Tomcat address is written in the `Jenkinsfile`.** Put it in an `environment` block or a job parameter, so that a new server does not need a code change.
 - **Nexus and SonarQube are installed, but the pipeline does not use them.** The `Jenkinsfile` has no stage that uploads to Nexus or starts a SonarQube analysis.
 - **The stage names in the screenshots are not the current names.** The screenshots show `Git Checkout` and `Deployment`. The `Jenkinsfile` now uses `Git Clone` and `Deploy to Tomcat`.
 - **There are no automated tests of the page.** `mvn verify` compiles the code, but no test examines the HTML or the servlet.
