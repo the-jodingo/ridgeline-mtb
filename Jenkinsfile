@@ -7,6 +7,10 @@ pipeline {
         maven 'maven3'
     }
 
+    parameters {
+        string(name: 'TOMCAT_URL', defaultValue: '', description: 'Tomcat address, for example http://<tomcat-ip>:8080/. Empty: build only, no deployment.')
+    }
+
     stages {
 
         stage('Git Clone') {
@@ -35,6 +39,7 @@ pipeline {
         }
 
         stage('Deploy to Tomcat') {
+            when { expression { !!params.TOMCAT_URL } }
             steps {
                 deploy adapters: [
                     // Targets Tomcat 10.1: the plugin has no tomcat10 adapter, and tomcat9 uses the Manager text API, which 10.1 keeps.
@@ -42,7 +47,7 @@ pipeline {
                         alternativeDeploymentContext: '',
                         credentialsId: 'tomcat-creds',
                         path: '',
-                        url: 'http://52.206.95.143:8080/'
+                        url: params.TOMCAT_URL
                     )
                 ],
                 contextPath: null,
