@@ -40,13 +40,14 @@ The work uses four EC2 instances in `us-east-1`. Each tool has its own server.
 | Nexus | t2.medium | Sonatype Nexus 3 in Docker | 8081 |
 | SonarQube | t2.medium | SonarQube Community in Docker | 9000 |
 
-The pipeline has five stages. The [`Jenkinsfile`](Jenkinsfile) contains them:
+The pipeline has six stages. The [`Jenkinsfile`](Jenkinsfile) contains them:
 
 1. **Git Clone** — get the code from GitHub.
 2. **Verify Java and Maven** — print the tool versions.
 3. **Build and Test** — run `mvn -B clean verify` and show the test results in Jenkins.
 4. **Archive WAR** — keep the WAR in Jenkins, with a fingerprint.
 5. **Deploy to Tomcat** — send the WAR to the Tomcat Manager API.
+6. **Smoke Test** — wait until `/joash-cycles/health` answers. If it does not, the build fails.
 
 Jenkins cleans the workspace after each build.
 
@@ -402,7 +403,7 @@ Read the console output. Tomcat must answer with this line:
 OK - Deployed application at context path [/joash-cycles]
 ```
 
-Tomcat can answer `FAIL` while the build stays green. Always read this line.
+Tomcat can answer `FAIL` while the deployment stage stays green. The Smoke Test stage finds this and stops the build.
 
 ## Step 14 — Examine the deployment
 
@@ -460,7 +461,7 @@ Set `TOMCAT_URL` when you start the build. The other values are in the `Jenkinsf
 | `401` during the deployment | The Jenkins credential does not agree with `tomcat-users.xml`. |
 | `403` during the deployment | The Jenkins IP address is not in `context.xml`, or the user does not have the `manager-script` role. The address can change when an instance starts again. |
 | `404` during the deployment | The Manager application is not available at that address. |
-| The build is green, but the page does not change | Tomcat answered `FAIL`. Read the console output. |
+| The Smoke Test stage fails | Tomcat did not start the application. Read the answer from Tomcat in the console output. |
 | `permission denied` from `docker ps` | The user is not in the `docker` group. Use `sudo su -`, or add the user to the group. |
 | `/health` gives `404` | The server is Tomcat 9. The servlet needs Tomcat 10.1 or later. |
 

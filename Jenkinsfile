@@ -65,6 +65,14 @@ pipeline {
                 war: 'target/*.war'
             }
         }
+
+        stage('Smoke Test') {
+            when { expression { !!params.TOMCAT_URL } }
+            steps {
+                // The build must not stay green when Tomcat did not start the application.
+                sh 'curl -fsS --retry 12 --retry-delay 5 --retry-all-errors "${TOMCAT_URL%/}/joash-cycles/health"'
+            }
+        }
     }
 
     post {
