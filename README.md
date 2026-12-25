@@ -44,7 +44,7 @@ The pipeline has five stages. The [`Jenkinsfile`](Jenkinsfile) contains them:
 
 1. **Git Clone** — get the code from GitHub.
 2. **Verify Java and Maven** — print the tool versions.
-3. **Build and Test** — run `mvn -B clean verify`.
+3. **Build and Test** — run `mvn -B clean verify` and show the test results in Jenkins.
 4. **Archive WAR** — keep the WAR in Jenkins, with a fingerprint.
 5. **Deploy to Tomcat** — send the WAR to the Tomcat Manager API.
 
@@ -469,7 +469,6 @@ Set `TOMCAT_URL` when you start the build. The other values are in the `Jenkinsf
 - **The screenshots show Tomcat 9.0.125.** They come from the first deployment. Step 6 now installs Tomcat 10.1.63.
 - **Nexus and SonarQube are installed, but the pipeline does not use them.** The `Jenkinsfile` has no stage that uploads to Nexus or starts a SonarQube analysis.
 - **The stage names in the screenshots are not the current names.** The screenshots show `Git Checkout` and `Deployment`. The `Jenkinsfile` now uses `Git Clone` and `Deploy to Tomcat`.
-- **There are no automated tests of the page.** `mvn verify` compiles the code, but no test examines the HTML or the servlet.
 
 ## Notes
 
