@@ -7,6 +7,12 @@ pipeline {
         maven 'maven3'
     }
 
+    options {
+        timeout(time: 20, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
     parameters {
         string(name: 'TOMCAT_URL', defaultValue: '', description: 'Tomcat address, for example http://<tomcat-ip>:8080/. Empty: build only, no deployment.')
     }
